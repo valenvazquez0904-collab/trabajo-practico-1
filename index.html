@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Receta tradicional de chipá del Litoral argentino: historia, ingredientes y preparación.">
+  <title>Chipá correntino | Sabores del Litoral</title>
+  <style>
+    :root {
+      --verde: #245b45;
+      --verde-oscuro: #173d30;
+      --crema: #fff9ed;
+      --amarillo: #e8b94f;
+      --texto: #26332d;
+      --blanco: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      background: var(--crema);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(23,61,48,.94), rgba(36,91,69,.88)),
+        url("https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80") center/cover;
+      color: var(--blanco);
+      text-align: center;
+      padding: 76px 20px;
+    }
+    header .etiqueta {
+      display: inline-block;
+      color: var(--verde-oscuro);
+      background: var(--amarillo);
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: .85rem;
+      font-weight: bold;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); margin: 16px 0 8px; line-height: 1.1; }
+    header p { max-width: 650px; margin: 0 auto; font-size: 1.12rem; }
+    nav {
+      background: var(--verde-oscuro);
+      padding: 12px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    nav a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; font-size: .95rem; }
+    nav a:hover { color: var(--amarillo); }
+    main { width: min(1000px, 92%); margin: 34px auto 60px; }
+    section {
+      background: var(--blanco);
+      padding: clamp(20px, 4vw, 34px);
+      border-radius: 16px;
+      margin: 24px 0;
+      box-shadow: 0 5px 20px rgba(25, 55, 40, .07);
+    }
+    h2 { color: var(--verde); margin-top: 0; font-size: 1.8rem; }
+    h3 { color: var(--verde-oscuro); margin-bottom: 8px; }
+    .foto {
+      display: block;
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 18px 0 8px;
+    }
+    .nota { color: #65736b; font-size: .9rem; }
+    .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    li { margin: 7px 0; padding-left: 3px; }
+    .dato {
+      background: #f3f7f1;
+      border-left: 5px solid var(--amarillo);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-top: 18px;
+    }
+    .video, .mapa { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
+    .mapa { aspect-ratio: 16 / 9; }
+    footer {
+      background: var(--verde-oscuro);
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+    footer a { color: var(--amarillo); }
+    @media (max-width: 650px) {
+      .dos-columnas { grid-template-columns: 1fr; gap: 8px; }
+      nav a { display: inline-block; margin: 5px 8px; }
+      header { padding: 58px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="etiqueta">Cocina regional argentina</span>
+    <h1>Chipá correntino</h1>
+    <p>Un pancito de queso típico del Litoral, ideal para compartir en una merienda con mate.</p>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <a href="#historia">Historia</a>
+    <a href="#ingredientes">Ingredientes</a>
+    <a href="#preparacion">Preparación</a>
+    <a href="#video">Video</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+
+  <main>
+    <section id="historia">
+      <h2>Una receta con tradición del Litoral</h2>
+      <p>El chipá es un panecillo elaborado principalmente con almidón o fécula de mandioca y queso. Es una comida muy representativa de la región del Litoral argentino, especialmente de Corrientes y Misiones, y también forma parte de la tradición gastronómica de Paraguay.</p>
+      <p>Su historia está relacionada con la cultura guaraní y con las costumbres culinarias que se desarrollaron en la región a lo largo del tiempo. Existen distintas variedades y formas de prepararlo. En Corrientes suele disfrutarse calentito, acompañado de mate o mate cocido.</p>
+      <img class="foto"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Chipa.jpg"
+        alt="Chipá, pancitos tradicionales de queso y almidón de mandioca"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85';">
+      <p class="nota">Imagen ilustrativa de panificados. La receta puede variar según la familia y la zona.</p>
+      <div class="dato"><strong>¿Sabías que…?</strong> En distintas provincias y países se encuentran variantes de esta preparación, con diferentes quesos, tamaños y formas.</div>
+    </section>
+
+    <section id="ingredientes">
+      <h2>Ingredientes</h2>
+      <p>Esta versión rinde aproximadamente entre 20 y 25 chipás pequeños, según el tamaño que se les dé.</p>
+      <div class="dos-columnas">
+        <div>
+          <h3>Para la masa</h3>
+          <ul>
+            <li>500 g de fécula o almidón de mandioca.</li>
+            <li>2 huevos.</li>
+            <li>100 g de manteca blanda.</li>
+            <li>100 ml de leche, aproximadamente.</li>
+            <li>Una pizca de sal.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Para darle sabor</h3>
+          <ul>
+            <li>250 g de queso semiduro rallado o en cubitos pequeños.</li>
+            <li>Un poco más de leche, si la masa lo necesita.</li>
+            <li>Manteca o aceite para engrasar la placa.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="preparacion">
+      <h2>Preparación paso a paso</h2>
+      <p>Seguí estos pasos para preparar los chipás en casa:</p>
+      <ol>
+        <li>Colocar la fécula de mandioca y la sal en un recipiente grande.</li>
+        <li>Agregar la manteca blanda y los huevos. Mezclar hasta integrar.</li>
+        <li>Incorporar el queso y mezclar nuevamente.</li>
+        <li>Agregar la leche de a poco mientras se une la preparación, hasta lograr una masa suave que se pueda moldear.</li>
+        <li>Formar pequeñas bolitas con las manos y ubicarlas en una placa enmantecada, dejando espacio entre ellas.</li>
+        <li>Llevar a horno precalentado a 200 °C durante unos 15 a 20 minutos, hasta que estén apenas doradas.</li>
+        <li>Retirar con cuidado, dejar entibiar unos minutos y servir.</li>
+      </ol>
+      <div class="dato"><strong>Consejo:</strong> No agregues toda la leche de una sola vez. La cantidad necesaria puede cambiar según la fécula y el queso utilizados.</div>
+    </section>
+
+    <section id="video">
+      <h2>Video: cómo preparar chipá</h2>
+      <p>En este video podés ver una preparación de chipá y observar cómo se trabaja la masa.</p>
+      <iframe class="video" src="https://www.youtube-nocookie.com/embed/Us_ASN7HgLo"
+        title="Video sobre la preparación de chipá" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p class="nota">Si el video no se reproduce, podés abrirlo directamente en <a href="https://www.youtube.com/watch?v=Us_ASN7HgLo" target="_blank" rel="noopener">YouTube</a>.</p>
+    </section>
+
+    <section id="ubicacion">
+      <h2>¿De dónde es esta receta?</h2>
+      <p>El chipá es característico del Litoral argentino. Para este trabajo elegimos Corrientes, una provincia del nordeste del país, donde esta preparación es parte de las comidas tradicionales.</p>
+      <iframe class="mapa"
+        src="https://www.google.com/maps?q=Corrientes%2C%20Argentina&output=embed"
+        title="Mapa de Corrientes, Argentina" loading="lazy" allowfullscreen></iframe>
+    </section>
+
+    <section id="fuentes">
+      <h2>Fuentes consultadas</h2>
+      <ul>
+        <li><a href="https://www.cadena3.com/noticia/sabores/ideal-para-el-mate-como-cocinar-el-clasico-chipa-correntino_292109" target="_blank" rel="noopener">Cadena 3 – Cómo cocinar el clásico chipá correntino.</a></li>
+        <li><a href="https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/15389/INTA_ProHuerta_D%C3%ADaz_D_La_Huerta_Org%C3%A1nica.pdf?isAllowed=y&sequence=1#page=60" target="_blank" rel="noopener">INTA – Receta de chipá.</a></li>
+        <li><a href="https://corrientes.italiani.it/la-chipa-o-el-chipa-patrimonio-gastronomico-del-litoral/" target="_blank" rel="noopener">La chipa o el chipá, patrimonio gastronómico del Litoral.</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Trabajo Práctico 1 · Desarrollo Web 1 · Potrero Digital</p>
+    <p>Receta regional: Chipá correntino</p>
+  </footer>
+</body>
+</html>
