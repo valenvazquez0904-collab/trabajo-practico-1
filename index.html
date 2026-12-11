@@ -79,7 +79,8 @@
       z-index: 2;
     }
     nav a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; font-size: .95rem; }
-    nav a:hover { color: var(--amarillo); }
+    nav a:hover, nav a:focus-visible { color: var(--amarillo); }
+    a:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
     main { width: min(1000px, 92%); margin: 34px auto 60px; }
     section {
       background-color: var(--blanco);
@@ -178,9 +179,9 @@
       <p>Su historia está relacionada con la cultura guaraní y con las costumbres culinarias que se desarrollaron en la región a lo largo del tiempo. Existen distintas variedades y formas de prepararlo. En Corrientes suele disfrutarse calentito, acompañado de mate o mate cocido.</p>
       <img class="foto"
         src="https://commons.wikimedia.org/wiki/Special:FilePath/Chipa.jpg"
-        alt="Chipá, pancitos tradicionales de queso y almidón de mandioca"
-        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85';">
-      <p class="nota">Imagen ilustrativa de panificados. La receta puede variar según la familia y la zona.</p>
+        alt="Chipá tradicional, pancitos de queso y almidón de mandioca"
+        loading="lazy" decoding="async">
+      <p class="nota">Fotografía de chipá: <a href="https://commons.wikimedia.org/wiki/File:Chipa.jpg" target="_blank" rel="noopener noreferrer">Carioca / Wikimedia Commons</a>. Licencia CC BY-SA 3.0.</p>
       <div class="dato"><strong>¿Sabías que…?</strong> En distintas provincias y países se encuentran variantes de esta preparación, con diferentes quesos, tamaños y formas.</div>
     </section>
 
@@ -227,10 +228,12 @@
     <section id="video">
       <h2>Video: cómo preparar chipá</h2>
       <p>En este video podés ver una preparación de chipá y observar cómo se trabaja la masa.</p>
-      <iframe class="video" src="https://www.youtube-nocookie.com/embed/FNGDishTqA4"
-        title="Video sobre la preparación de chipá" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <p class="nota">Si el video no se reproduce, podés abrirlo directamente en <a href="https://www.youtube.com/watch?v=FNGDishTqA4" target="_blank" rel="noopener">YouTube</a>.</p>
+      <iframe class="video" src="https://www.youtube-nocookie.com/embed/rU0QfxcSVzo"
+        title="Receta fácil para hacer chipá - Cocineros Argentinos"
+        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+      <p class="nota">Video de <a href="https://www.youtube.com/watch?v=rU0QfxcSVzo" target="_blank" rel="noopener noreferrer">Cocineros Argentinos: Receta fácil para hacer chipá</a>.</p>
     </section>
 
     <section id="ubicacion">
