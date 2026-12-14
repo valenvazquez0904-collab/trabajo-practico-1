@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Receta tradicional de chipá del Litoral argentino: historia, ingredientes y preparación.">
+  <title>Chipá correntino | Sabores del Litoral</title>
+  <style>
+    :root {
+      --verde: #245b45;
+      --verde-oscuro: #173d30;
+      --crema: #fff9ed;
+      --amarillo: #e8b94f;
+      --texto: #26332d;
+      --blanco: #ffffff;
+      --tarjeta: #ffffff;
+      --borde: rgba(25, 55, 40, 0.12);
+      --dato-bg: #f3f7f1;
+      --nota: #65736b;
+      --sombra: 0 5px 20px rgba(25, 55, 40, 0.08);
+    }
+
+    body.modo-oscuro {
+      --crema: #121c18;
+      --texto: #e7efe9;
+      --tarjeta: #1a2822;
+      --borde: rgba(232, 185, 79, 0.2);
+      --dato-bg: #22352d;
+      --nota: #a7b8ae;
+      --sombra: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      background-color: var(--crema);
+      font-size: 16px;
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(23, 61, 48, 0.94), rgba(36, 91, 69, 0.88)),
+        url("https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80") center/cover;
+      color: var(--blanco);
+      text-align: center;
+      padding: 64px 20px 56px;
+    }
+
+    header .etiqueta {
+      display: inline-block;
+      color: var(--verde-oscuro);
+      background: var(--amarillo);
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 4.1rem);
+      margin: 16px 0 10px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    header p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      font-size: 1.12rem;
+      text-align: center;
+    }
+
+    .controles-tema {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-tema {
+      border: 2px solid var(--amarillo);
+      background: rgba(23, 61, 48, 0.75);
+      color: var(--blanco);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-tema:hover,
+    .btn-tema.activo {
+      background: var(--amarillo);
+      color: var(--verde-oscuro);
+      transform: translateY(-1px);
+    }
+
+    nav {
+      background: var(--verde-oscuro);
+      padding: 12px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    nav a {
+      color: var(--blanco);
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--amarillo);
+    }
+
+    main {
+      width: min(1020px, 92%);
+      margin: 34px auto 60px;
+    }
+
+    section {
+      background-color: var(--tarjeta);
+      padding: clamp(22px, 4vw, 36px);
+      border-radius: 18px;
+      margin: 26px 0;
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borde);
+      transition: background-color 0.3s ease;
+    }
+
+    h2 {
+      color: var(--verde);
+      margin-top: 0;
+      font-size: 1.8rem;
+      text-align: left;
+      border-bottom: 3px solid var(--amarillo);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    body.modo-oscuro h2 {
+      color: var(--amarillo);
+    }
+
+    h3 {
+      color: var(--verde-oscuro);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    body.modo-oscuro h3 {
+      color: #9ed8be;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+
+    /* Carrusel */
+    .carrusel {
+      position: relative;
+      margin: 18px 0 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f261e;
+    }
+
+    .carrusel-slide {
+      display: none;
+    }
+
+    .carrusel-slide.activa {
+      display: block;
+    }
+
+    .foto {
+      display: block;
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+    }
+
+    .carrusel-pie {
+      background: rgba(23, 61, 48, 0.92);
+      color: var(--blanco);
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .carrusel-controles {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0 6px;
+    }
+
+    .btn-carrusel {
+      background: var(--verde);
+      color: var(--blanco);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-carrusel:hover {
+      background: var(--amarillo);
+      color: var(--verde-oscuro);
+    }
+
+    .nota {
+      color: var(--nota);
+      font-size: 0.9rem;
+    }
+
+    .dos-columnas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .lista-check {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .lista-check li {
+      margin: 10px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .lista-check input[type="checkbox"] {
+      accent-color: var(--verde);
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lista-check label {
+      cursor: pointer;
+    }
+
+    .lista-check input[type="checkbox"]:checked + label {
+      text-decoration: line-through;
+      opacity: 0.68;
+    }
+
+    ol {
+      padding-left: 22px;
+    }
+
+    ol li {
+      margin: 10px 0;
+      padding-left: 4px;
+    }
+
+    .dato {
+      background: var(--dato-bg);
+      border-left: 5px solid var(--amarillo);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-top: 18px;
+    }
+
+    .video,
+    .mapa {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    /* Tarjetas de otras recetas */
+    .grid-recetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .tarjeta-receta {
+      background: var(--dato-bg);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tarjeta-receta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(23, 61, 48, 0.14);
+    }
+
+    .tarjeta-receta img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .tarjeta-contenido {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .tarjeta-contenido h4 {
+      margin: 0;
+      color: var(--verde);
+      font-size: 1.1rem;
+    }
+
+    body.modo-oscuro .tarjeta-contenido h4 {
+      color: var(--amarillo);
+    }
+
+    .tarjeta-contenido p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .btn-receta {
+      background: var(--verde);
+      color: var(--blanco);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .btn-receta:hover {
+      background: var(--amarillo);
+      color: var(--verde-oscuro);
+    }
+
+    /* Modal */
+    .modal-fondo {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 30;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-fondo.abierto {
+      display: flex;
+    }
+
+    .modal-caja {
+      background: var(--tarjeta);
+      color: var(--texto);
+      max-width: 500px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      border: 2px solid var(--amarillo);
+    }
+
+    .modal-caja h3 {
+      margin-top: 0;
+    }
+
+    .fuentes-lista a {
+      color: var(--verde);
+      font-weight: bold;
+    }
+
+    body.modo-oscuro .fuentes-lista a {
+      color: var(--amarillo);
+    }
+
+    footer {
+      background: var(--verde-oscuro);
+      color: var(--blanco);
+      text-align: center;
+      padding: 32px 16px;
+    }
+
+    .footer-grid {
+      max-width: 900px;
+      margin: 0 auto 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      text-align: center;
+    }
+
+    footer h4 {
+      color: var(--amarillo);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    footer a {
+      color: var(--amarillo);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .volver-arriba {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--amarillo);
+      color: var(--verde-oscuro) !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none !important;
+    }
+
+    @media (max-width: 650px) {
+      .dos-columnas {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 5px 8px;
+      }
+
+      header {
+        padding: 48px 18px;
+      }
+
+      .foto {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body id="inicio">
+  <header>
+    <span class="etiqueta">Sabores del Litoral · Cocina regional argentina</span>
+    <h1>Chipá correntino</h1>
+    <p>Un pancito de queso típico del Litoral, ideal para compartir en una merienda con mate.</p>
+
+    <div class="controles-tema">
+      <button type="button" class="btn-tema activo" id="btnDiurno" onclick="cambiarTema('claro')">☀️ Modo Diurno</button>
+      <button type="button" class="btn-tema" id="btnOscuro" onclick="cambiarTema('oscuro')">🌙 Modo Oscuro</button>
+    </div>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <a href="#historia">Historia</a>
+    <a href="#ingredientes">Ingredientes</a>
+    <a href="#preparacion">Preparación</a>
+    <a href="#video">Video</a>
+    <a href="#otras-recetas">Más Recetas</a>
+    <a href="#ubicacion">Ubicación y Contacto</a>
+  </nav>
+
+  <main>
+    <section id="historia">
+      <h2>Una receta con tradición del Litoral</h2>
+      <p>El chipá es un panecillo elaborado principalmente con almidón o fécula de mandioca y queso. Es una comida muy representativa de la región del Litoral argentino, especialmente de Corrientes y Misiones, y también forma parte de la tradición gastronómica de Paraguay.</p>
+      <p>Su historia está relacionada con la cultura guaraní y con las costumbres culinarias que se desarrollaron en la región a lo largo del tiempo. Existen distintas variedades y formas de prepararlo. En Corrientes suele disfrutarse calentito, acompañado de mate o mate cocido.</p>
+
+      <div class="carrusel" aria-label="Galería de imágenes de chipá">
+        <div class="carrusel-slide activa">
+          <img class="foto"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Chipa.jpg"
+            alt="Chipá, pancitos tradicionales de queso y almidón de mandioca"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85';">
+          <div class="carrusel-pie">Pancitos tradicionales de queso y almidón de mandioca recién horneados.</div>
+        </div>
+        <div class="carrusel-slide">
+          <img class="foto"
+            src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85"
+            alt="Panificados artesanales dorados listos para servir">
+          <div class="carrusel-pie">Dorados por fuera y tiernos por dentro, ideales para acompañar el mate.</div>
+        </div>
+        <div class="carrusel-slide">
+          <img class="foto"
+            src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=1200&q=85"
+            alt="Canasta con panecillos caseros calientes">
+          <div class="carrusel-pie">Receta casera tradicional del nordeste argentino.</div>
+        </div>
+      </div>
+
+      <div class="carrusel-controles">
+        <button type="button" class="btn-carrusel" onclick="moverCarrusel(-1)">⬅ Anterior</button>
+        <button type="button" class="btn-carrusel" onclick="moverCarrusel(1)">Siguiente ➡</button>
+      </div>
+
+      <p class="nota">Imágenes ilustrativas. La receta puede variar según la familia y la zona.</p>
+      <div class="dato"><strong>¿Sabías que…?</strong> En distintas provincias y países se encuentran variantes de esta preparación, con diferentes quesos, tamaños y formas.</div>
+    </section>
+
+    <section id="ingredientes">
+      <h2>Ingredientes</h2>
+      <p>Esta versión rinde aproximadamente entre 20 y 25 chipás pequeños, según el tamaño que se les dé. Podés ir tildando cada ingrediente a medida que los preparás:</p>
+      <div class="dos-columnas">
+        <div>
+          <h3>Para la masa</h3>
+          <ul class="lista-check">
+            <li><input type="checkbox" id="ing1"><label for="ing1">500 g de fécula o almidón de mandioca.</label></li>
+            <li><input type="checkbox" id="ing2"><label for="ing2">2 huevos.</label></li>
+            <li><input type="checkbox" id="ing3"><label for="ing3">100 g de manteca blanda.</label></li>
+            <li><input type="checkbox" id="ing4"><label for="ing4">100 ml de leche, aproximadamente.</label></li>
+            <li><input type="checkbox" id="ing5"><label for="ing5">Una pizca de sal.</label></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Para darle sabor</h3>
+          <ul class="lista-check">
+            <li><input type="checkbox" id="ing6"><label for="ing6">250 g de queso semiduro rallado o en cubitos pequeños.</label></li>
+            <li><input type="checkbox" id="ing7"><label for="ing7">Un poco más de leche, si la masa lo necesita.</label></li>
+            <li><input type="checkbox" id="ing8"><label for="ing8">Manteca o aceite para engrasar la placa.</label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="preparacion">
+      <h2>Preparación paso a paso</h2>
+      <p>Seguí estos pasos para preparar los chipás en casa:</p>
+      <ol>
+        <li>Colocar la fécula de mandioca y la sal en un recipiente grande.</li>
+        <li>Agregar la manteca blanda y los huevos. Mezclar hasta integrar.</li>
+        <li>Incorporar el queso y mezclar nuevamente.</li>
+        <li>Agregar la leche de a poco mientras se une la preparación, hasta lograr una masa suave que se pueda moldear.</li>
+        <li>Formar pequeñas bolitas con las manos y ubicarlas en una placa enmantecada, dejando espacio entre ellas.</li>
+        <li>Llevar a horno precalentado a 200 °C durante unos 15 a 20 minutos, hasta que estén apenas doradas.</li>
+        <li>Retirar con cuidado, dejar entibiar unos minutos y servir.</li>
+      </ol>
+      <div class="dato"><strong>Consejo:</strong> No agregues toda la leche de una sola vez. La cantidad necesaria puede cambiar según la fécula y el queso utilizados.</div>
+    </section>
+
+    <section id="video">
+      <h2>Video: cómo preparar chipá</h2>
+      <p>En este video podés ver una preparación de chipá y observar cómo se trabaja la masa.</p>
+      <iframe class="video" src="https://www.youtube-nocookie.com/embed/FNGDishTqA4"
+        title="Video sobre la preparación de chipá" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p class="nota">Si el video no se reproduce, podés abrirlo directamente en <a href="https://www.youtube.com/watch?v=FNGDishTqA4" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+    </section>
+
+    <section id="otras-recetas">
+      <h2>Otras Recetas del Litoral</h2>
+      <p>Descubrí más preparaciones tradicionales para acompañar el mate en la mesa regional:</p>
+      <div class="grid-recetas">
+        <article class="tarjeta-receta">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Chipa Mbocá">
+          <div class="tarjeta-contenido">
+            <div>
+              <h4>Chipa Mbocá</h4>
+              <p>Masa tradicional envuelta en un palo y cocida lentamente a las brasas.</p>
+            </div>
+            <button type="button" class="btn-receta" onclick="abrirModal('Chipa Mbocá', 'Se prepara con fécula de mandioca, queso criollo, grasa o manteca, huevos y leche. La masa se enrolla en el extremo de una caña o palo limpio y se cocina girando sobre las brasas hasta dorar.')">Ver detalle</button>
+          </div>
+        </article>
+
+        <article class="tarjeta-receta">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80" alt="Mbejú tradicional">
+          <div class="tarjeta-contenido">
+            <div>
+              <h4>Mbejú Correntino</h4>
+              <p>Tortilla crocante de almidón de mandioca y queso hecha a la sartén.</p>
+            </div>
+            <button type="button" class="btn-receta" onclick="abrirModal('Mbejú Correntino', 'Se mezcla fécula de mandioca con manteca, sal, queso rallado y apenas unas cucharadas de leche hasta lograr un arenado húmedo. Se cocina en sartén caliente presionando los bordes hasta que quede dorado y crocante.')">Ver detalle</button>
+          </div>
+        </article>
+
+        <article class="tarjeta-receta">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" alt="Sopa Paraguaya">
+          <div class="tarjeta-contenido">
+            <div>
+              <h4>Sopa Paraguaya</h4>
+              <p>Bizcocho salado esponjoso de harina de maíz, cebolla rehogada y mucho queso.</p>
+            </div>
+            <button type="button" class="btn-receta" onclick="abrirModal('Sopa Paraguaya', 'Se rehoga cebolla en manteca o aceite, se mezcla con huevos batidos, leche, queso fresco y harina de maíz amarilla. Se hornea en fuente enmantecada a 190 °C durante 35 minutos.')">Ver detalle</button>
+          </div>
+        </article>
+
+        <article class="tarjeta-receta">
+          <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=600&q=80" alt="Torta frita litoraleña">
+          <div class="tarjeta-contenido">
+            <div>
+              <h4>Torta Frita Casera</h4>
+              <p>Clásico infaltable para los días de lluvia junto a unos buenos mates.</p>
+            </div>
+            <button type="button" class="btn-receta" onclick="abrirModal('Torta Frita Casera', 'Se amasa harina común con grasa vacuna derretida, sal y agua tibia. Se deja descansar 20 minutos, se estiran discos finos con un corte en el centro y se fríen hasta dorar.')">Ver detalle</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ubicacion">
+      <h2>¿De dónde es esta receta?</h2>
+      <p>El chipá es característico del Litoral argentino. Para este trabajo elegimos Corrientes, una provincia del nordeste del país, donde esta preparación es parte de las comidas tradicionales.</p>
+      <iframe class="mapa"
+        src="https://www.google.com/maps?q=Corrientes%2C%20Argentina&output=embed"
+        title="Mapa de Corrientes, Argentina" loading="lazy" allowfullscreen></iframe>
+    </section>
+
+    <section id="fuentes">
+      <h2>Fuentes consultadas</h2>
+      <ul class="fuentes-lista">
+        <li><a href="https://www.cadena3.com/noticia/sabores/ideal-para-el-mate-como-cocinar-el-clasico-chipa-correntino_292109" target="_blank" rel="noopener noreferrer">Cadena 3 – Cómo cocinar el clásico chipá correntino.</a></li>
+        <li><a href="https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/15389/INTA_ProHuerta_D%C3%ADaz_D_La_Huerta_Org%C3%A1nica.pdf?isAllowed=y&sequence=1#page=60" target="_blank" rel="noopener noreferrer">INTA – Receta de chipá.</a></li>
+        <li><a href="https://corrientes.italiani.it/la-chipa-o-el-chipa-patrimonio-gastronomico-del-litoral/" target="_blank" rel="noopener noreferrer">La chipa o el chipá, patrimonio gastronómico del Litoral.</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="modal-fondo" id="modalReceta" onclick="cerrarModalFondo(event)">
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <h3 id="modalTitulo">Receta</h3>
+      <p id="modalTexto"></p>
+      <button type="button" class="btn-receta" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Sabores del Litoral</h4>
+        <p>Receta regional: Chipá correntino</p>
+        <p>Corrientes, Argentina</p>
+      </div>
+      <div>
+        <h4>Datos de la autora</h4>
+        <p>👩‍💻 Realizado por: <strong>Valentina Vázquez</strong></p>
+        <p>Trabajo Práctico 2 · Desarrollo Web 1 · Potrero Digital</p>
+      </div>
+      <div>
+        <h4>Navegación rápida</h4>
+        <p><a href="#ingredientes">Ingredientes</a> · <a href="#preparacion">Preparación</a></p>
+        <a href="#inicio" class="volver-arriba">⬆ Volver al inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let indiceSlide = 0;
+
+    function moverCarrusel(direccion) {
+      const slides = document.querySelectorAll('.carrusel-slide');
+      slides[indiceSlide].classList.remove('activa');
+      indiceSlide = (indiceSlide + direccion + slides.length) % slides.length;
+      slides[indiceSlide].classList.add('activa');
+    }
+
+    function cambiarTema(modo) {
+      const body = document.body;
+      const btnDiurno = document.getElementById('btnDiurno');
+      const btnOscuro = document.getElementById('btnOscuro');
+
+      if (modo === 'oscuro') {
+        body.classList.add('modo-oscuro');
+        btnOscuro.classList.add('activo');
+        btnDiurno.classList.remove('activo');
+      } else {
+        body.classList.remove('modo-oscuro');
+        btnDiurno.classList.add('activo');
+        btnOscuro.classList.remove('activo');
+      }
+    }
+
+    function abrirModal(titulo, texto) {
+      document.getElementById('modalTitulo').textContent = titulo;
+      document.getElementById('modalTexto').textContent = texto;
+      document.getElementById('modalReceta').classList.add('abierto');
+    }
+
+    function cerrarModal() {
+      document.getElementById('modalReceta').classList.remove('abierto');
+    }
+
+    function cerrarModalFondo(event) {
+      if (event.target.id === 'modalReceta') {
+        cerrarModal();
+      }
+    }
+  </script>
+</body>
+</html>
